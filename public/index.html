@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>家教匹配平台</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <div id="page-welcome" class="page active">
+      <div class="header">
+        <h1>家教匹配平台</h1>
+        <div class="subtitle">双向选择 · 智能匹配</div>
+      </div>
+      
+      <div class="welcome-banner">
+        <h2>👋 欢迎使用</h2>
+        <p>专业的家教匹配服务，双向选择更靠谱</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">请选择您的身份</div>
+        <div class="role-selector">
+          <div class="role-card student" onclick="selectRole('student')">
+            <div class="role-icon">👨‍🎓</div>
+            <div class="role-name">我是学员</div>
+            <div class="role-desc">找好老师</div>
+          </div>
+          <div class="role-card teacher" onclick="selectRole('teacher')">
+            <div class="role-icon">👩‍🏫</div>
+            <div class="role-name">我是老师</div>
+            <div class="role-desc">接好课程</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">平台特色</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div style="padding:12px;background:#f9f9f9;border-radius:8px;text-align:center">
+            <div style="font-size:24px;margin-bottom:4px">🤝</div>
+            <div style="font-size:13px;font-weight:600">双向撮合</div>
+            <div style="font-size:11px;color:#999">双方同意才成交</div>
+          </div>
+          <div style="padding:12px;background:#f9f9f9;border-radius:8px;text-align:center">
+            <div style="font-size:24px;margin-bottom:4px">📊</div>
+            <div style="font-size:13px;font-weight:600">契合排序</div>
+            <div style="font-size:11px;color:#999">智能评分推荐</div>
+          </div>
+          <div style="padding:12px;background:#f9f9f9;border-radius:8px;text-align:center">
+            <div style="font-size:24px;margin-bottom:4px">📅</div>
+            <div style="font-size:13px;font-weight:600">时段排课</div>
+            <div style="font-size:11px;color:#999">灵活安排时间</div>
+          </div>
+          <div style="padding:12px;background:#f9f9f9;border-radius:8px;text-align:center">
+            <div style="font-size:24px;margin-bottom:4px">✅</div>
+            <div style="font-size:13px;font-weight:600">冲突校验</div>
+            <div style="font-size:11px;color:#999">杜绝时间冲突</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-login" class="page">
+      <div class="header">
+        <h1 id="login-title">学员登录</h1>
+      </div>
+      
+      <div class="card">
+        <div class="form-group">
+          <label class="form-label">姓名</label>
+          <input type="text" class="form-input" id="login-name" placeholder="请输入您的姓名">
+        </div>
+        <button class="btn btn-primary btn-block" onclick="handleLogin()">进入平台</button>
+        <p style="text-align:center;color:#999;font-size:12px;margin-top:12px">
+          模拟企业微信登录，输入姓名即可
+        </p>
+      </div>
+    </div>
+
+    <div id="page-student-home" class="page student-page active">
+      <div class="header">
+        <h1>学员首页</h1>
+      </div>
+
+      <div class="welcome-banner">
+        <h2 id="student-welcome-name">同学你好</h2>
+        <p>找到适合你的好老师</p>
+      </div>
+
+      <div class="card">
+        <div class="quick-actions" style="padding:0">
+          <div class="quick-action" id="quick-find-teacher">
+            <div class="quick-action-icon">🔍</div>
+            <div class="quick-action-label">找老师</div>
+          </div>
+          <div class="quick-action" id="quick-my-booking">
+            <div class="quick-action-icon">📅</div>
+            <div class="quick-action-label">我的课表</div>
+          </div>
+          <div class="quick-action" id="quick-intention">
+            <div class="quick-action-icon">💌</div>
+            <div class="quick-action-label">意愿记录</div>
+          </div>
+          <div class="quick-action" id="quick-trial">
+            <div class="quick-action-icon">🎯</div>
+            <div class="quick-action-label">试听课</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">推荐老师</div>
+      <div class="card" style="margin-top:0">
+        <div class="card-title" style="margin:0">
+          <span>智能匹配</span>
+          <span class="more" onclick="document.querySelector('[data-page=\'student-teachers\']').click()">查看更多 →</span>
+        </div>
+        <div id="student-home-teachers">
+          <div class="teacher-item">
+            <div class="avatar">张</div>
+            <div class="item-info">
+              <div class="item-name">张老师</div>
+              <div class="item-desc">数学 · 5年教龄</div>
+              <div class="tags">
+                <span class="tag">初中数学</span>
+                <span class="tag">高中数学</span>
+              </div>
+            </div>
+            <div class="match-score">
+              <div class="score-number">85</div>
+              <div class="score-label">契合度</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-student-teachers" class="page student-page">
+      <div class="header">
+        <h1>找老师</h1>
+      </div>
+      <div class="section-title" style="margin-top:12px">按契合度排序</div>
+      <div class="card" style="margin-top:0">
+        <div id="matched-teachers-list">
+          <div class="loading">加载中...</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-student-intentions" class="page student-page">
+      <div class="header">
+        <h1>意愿记录</h1>
+      </div>
+      <div class="section-title" style="margin-top:12px">双向撮合记录</div>
+      <div class="card" style="margin-top:0">
+        <div id="student-intentions-list">
+          <div class="loading">加载中...</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-student-bookings" class="page student-page">
+      <div class="header">
+        <h1>我的课表</h1>
+      </div>
+      <div class="section-title" style="margin-top:12px">课程预约记录</div>
+      <div class="card" style="margin-top:0">
+        <div id="student-bookings-list">
+          <div class="loading">加载中...</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-student-profile" class="page student-page">
+      <div class="header">
+        <h1>个人中心</h1>
+      </div>
+      
+      <div class="card" style="text-align:center">
+        <div class="avatar" style="width:64px;height:64px;font-size:24px;margin:0 auto 12px" id="student-profile-avatar">学</div>
+        <div class="item-name" style="font-size:18px" id="student-profile-name">学员</div>
+        <div class="item-desc" id="student-profile-phone">手机号：-</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">我的资料</div>
+        <div class="form-group">
+          <label class="form-label">年级</label>
+          <input type="text" class="form-input" id="profile-grade" placeholder="如：初一、高二">
+        </div>
+        <div class="form-group">
+          <label class="form-label">想学科目（逗号分隔）</label>
+          <input type="text" class="form-input" id="profile-subjects" placeholder="如：数学,英语,物理">
+        </div>
+        <div class="form-group">
+          <label class="form-label">所在地区</label>
+          <input type="text" class="form-input" id="profile-location" placeholder="如：北京市朝阳区">
+        </div>
+        <div class="form-group">
+          <label class="form-label">预算（元/小时）</label>
+          <input type="number" class="form-input" id="profile-budget" placeholder="如：200">
+        </div>
+        <div class="form-group">
+          <label class="form-label">偏好上课时间</label>
+          <input type="text" class="form-input" id="profile-preferred-time" placeholder="如：周末上午">
+        </div>
+        <button class="btn btn-primary btn-block" onclick="saveStudentProfile()">保存资料</button>
+      </div>
+
+      <div class="card">
+        <button class="btn btn-secondary btn-block" onclick="logout()">退出登录</button>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab-item student-tab active" data-page="student-home">
+        <div class="tab-icon">🏠</div>
+        <div>首页</div>
+      </div>
+      <div class="tab-item student-tab" data-page="student-teachers">
+        <div class="tab-icon">🔍</div>
+        <div>找老师</div>
+      </div>
+      <div class="tab-item student-tab" data-page="student-intentions">
+        <div class="tab-icon">💌</div>
+        <div>意愿</div>
+      </div>
+      <div class="tab-item student-tab" data-page="student-bookings">
+        <div class="tab-icon">📅</div>
+        <div>课表</div>
+      </div>
+      <div class="tab-item student-tab" data-page="student-profile">
+        <div class="tab-icon">👤</div>
+        <div>我的</div>
+      </div>
+    </div>
+
+    <div id="page-teacher-home" class="page teacher-page">
+      <div class="header">
+        <h1>老师首页</h1>
+      </div>
+
+      <div class="welcome-banner">
+        <h2 id="teacher-welcome-name">老师你好</h2>
+        <p>资质状态：<span id="teacher-status" class="status-badge status-pending">待审核</span></p>
+      </div>
+
+      <div class="card">
+        <div class="quick-actions" style="padding:0">
+          <div class="quick-action" id="quick-manage-slot">
+            <div class="quick-action-icon">📅</div>
+            <div class="quick-action-label">排课管理</div>
+          </div>
+          <div class="quick-action" id="quick-find-student">
+            <div class="quick-action-icon">👨‍🎓</div>
+            <div class="quick-action-label">找学员</div>
+          </div>
+          <div class="quick-action" id="quick-teacher-booking">
+            <div class="quick-action-icon">📋</div>
+            <div class="quick-action-label">我的课表</div>
+          </div>
+          <div class="quick-action" id="quick-teacher-intention">
+            <div class="quick-action-icon">💌</div>
+            <div class="quick-action-label">意愿</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">待处理</div>
+      <div class="card" style="margin-top:0">
+        <div class="teacher-item" onclick="document.querySelector('[data-page=\'teacher-intentions\']').click()">
+          <div class="avatar" style="background:#ff9800">📩</div>
+          <div class="item-info">
+            <div class="item-name">待接单意向</div>
+            <div class="item-desc">查看学员的选课意向</div>
+          </div>
+          <div style="color:#999">→</div>
+        </div>
+        <div class="divider" style="margin:0"></div>
+        <div class="teacher-item" onclick="document.querySelector('[data-page=\'teacher-bookings\']').click()">
+          <div class="avatar" style="background:#2196f3">📖</div>
+          <div class="item-info">
+            <div class="item-name">今日课程</div>
+            <div class="item-desc">查看今日课程安排</div>
+          </div>
+          <div style="color:#999">→</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-teacher-students" class="page teacher-page">
+      <div class="header">
+        <h1>找学员</h1>
+      </div>
+      <div class="section-title" style="margin-top:12px">按契合度排序</div>
+      <div class="card" style="margin-top:0">
+        <div id="matched-students-list">
+          <div class="loading">加载中...</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-teacher-slots" class="page teacher-page">
+      <div class="header">
+        <h1>排课管理</h1>
+      </div>
+      
+      <div class="card">
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-primary btn-sm" onclick="showAddSlotModal()">+ 添加时段</button>
+          <button class="btn btn-outline btn-sm" onclick="showBatchAddSlot()">批量添加</button>
+        </div>
+      </div>
+
+      <div class="section-title">我的课时</div>
+      <div class="card" style="margin-top:0">
+        <div id="teacher-slots-list">
+          <div class="loading">加载中...</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-teacher-intentions" class="page teacher-page">
+      <div class="header">
+        <h1>意愿管理</h1>
+      </div>
+      <div class="section-title" style="margin-top:12px">双向撮合记录</div>
+      <div class="card" style="margin-top:0">
+        <div id="teacher-intentions-list">
+          <div class="loading">加载中...</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-teacher-bookings" class="page teacher-page">
+      <div class="header">
+        <h1>我的课表</h1>
+      </div>
+      <div class="section-title" style="margin-top:12px">课程安排</div>
+      <div class="card" style="margin-top:0">
+        <div id="teacher-bookings-list">
+          <div class="loading">加载中...</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-teacher-profile" class="page teacher-page">
+      <div class="header">
+        <h1>个人中心</h1>
+      </div>
+      
+      <div class="card" style="text-align:center">
+        <div class="avatar" style="width:64px;height:64px;font-size:24px;margin:0 auto 12px" id="teacher-profile-avatar">师</div>
+        <div class="item-name" style="font-size:18px" id="teacher-profile-name">老师</div>
+        <div style="margin-top:8px">
+          <span id="teacher-profile-status" class="status-badge status-pending">待审核</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">资质资料</div>
+        <div class="form-group">
+          <label class="form-label">可教授科目（逗号分隔）</label>
+          <input type="text" class="form-input" id="teacher-profile-subjects" placeholder="如：数学,英语">
+        </div>
+        <div class="form-group">
+          <label class="form-label">可教年级（逗号分隔）</label>
+          <input type="text" class="form-input" id="teacher-profile-grades" placeholder="如：初一,初二,初三">
+        </div>
+        <div class="form-group">
+          <label class="form-label">教龄（年）</label>
+          <input type="number" class="form-input" id="teacher-profile-exp" placeholder="如：5">
+        </div>
+        <div class="form-group">
+          <label class="form-label">学历背景</label>
+          <input type="text" class="form-input" id="teacher-profile-education" placeholder="如：北京师范大学硕士">
+        </div>
+        <div class="form-group">
+          <label class="form-label">资质证书</label>
+          <input type="text" class="form-input" id="teacher-profile-certs" placeholder="如：教师资格证,高级教师">
+        </div>
+        <div class="form-group">
+          <label class="form-label">课时费（元/小时）</label>
+          <input type="number" class="form-input" id="teacher-profile-rate" placeholder="如：200">
+        </div>
+        <div class="form-group">
+          <label class="form-label">个人简介</label>
+          <textarea class="form-textarea" id="teacher-profile-bio" placeholder="介绍一下你的教学特点..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="saveTeacherProfile()">保存并提交审核</button>
+      </div>
+
+      <div class="card">
+        <button class="btn btn-secondary btn-block" onclick="logout()">退出登录</button>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab-item teacher-tab active" data-page="teacher-home">
+        <div class="tab-icon">🏠</div>
+        <div>首页</div>
+      </div>
+      <div class="tab-item teacher-tab" data-page="teacher-students">
+        <div class="tab-icon">👨‍🎓</div>
+        <div>学员</div>
+      </div>
+      <div class="tab-item teacher-tab" data-page="teacher-slots">
+        <div class="tab-icon">📅</div>
+        <div>排课</div>
+      </div>
+      <div class="tab-item teacher-tab" data-page="teacher-intentions">
+        <div class="tab-icon">💌</div>
+        <div>意愿</div>
+      </div>
+      <div class="tab-item teacher-tab" data-page="teacher-bookings">
+        <div class="tab-icon">👤</div>
+        <div>课表</div>
+      </div>
+    </div>
+
+    <div id="page-admin" class="page">
+      <div class="header">
+        <h1>管理后台</h1>
+      </div>
+      
+      <div class="section-title">师资审核</div>
+      <div class="card" style="margin-top:0">
+        <div id="pending-teachers-list">
+          <div class="loading">加载中...</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <button class="btn btn-secondary btn-block" onclick="logout()">退出登录</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-teacher-detail">
+      <div class="modal">
+        <div class="modal-header">老师详情</div>
+        <div class="modal-body">
+          <div style="text-align:center;margin-bottom:16px">
+            <div class="avatar" style="width:64px;height:64px;font-size:24px;margin:0 auto 8px" id="teacher-detail-avatar">张</div>
+            <div class="item-name" style="font-size:18px" id="teacher-detail-name">张老师</div>
+            <div class="match-score" style="margin-top:8px">
+              <span class="score-number" id="teacher-detail-score">0</span>
+              <span class="score-label"> 契合度</span>
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <span class="detail-label">教授科目</span>
+            <span class="detail-value" id="teacher-detail-subjects">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">可教年级</span>
+            <span class="detail-value" id="teacher-detail-grades">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">教学经验</span>
+            <span class="detail-value" id="teacher-detail-exp">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">课时费</span>
+            <span class="detail-value" id="teacher-detail-rate">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">学员评分</span>
+            <span class="detail-value" id="teacher-detail-rating">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">学历背景</span>
+            <span class="detail-value" id="teacher-detail-education">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">资质证书</span>
+            <span class="detail-value" id="teacher-detail-certs">-</span>
+          </div>
+
+          <div class="divider"></div>
+          
+          <div class="detail-row" style="margin-bottom:8px">
+            <span class="detail-label">个人简介</span>
+          </div>
+          <div style="font-size:13px;color:#666;line-height:1.6" id="teacher-detail-bio">-</div>
+
+          <div class="divider"></div>
+
+          <div class="match-details">
+            <div style="font-weight:600;margin-bottom:8px">契合度明细</div>
+            <div id="match-details"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="hideModal('modal-teacher-detail')">关闭</button>
+          <button class="btn btn-outline" id="btn-teacher-detail-trial">约试听</button>
+          <button class="btn btn-primary" id="btn-teacher-detail-intent">我想约</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-student-detail">
+      <div class="modal">
+        <div class="modal-header">学员详情</div>
+        <div class="modal-body">
+          <div style="text-align:center;margin-bottom:16px">
+            <div class="avatar" style="width:64px;height:64px;font-size:24px;margin:0 auto 8px" id="student-detail-avatar">学</div>
+            <div class="item-name" style="font-size:18px" id="student-detail-name">学员</div>
+            <div class="match-score" style="margin-top:8px">
+              <span class="score-number" id="student-detail-score">0</span>
+              <span class="score-label"> 契合度</span>
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <span class="detail-label">年级</span>
+            <span class="detail-value" id="student-detail-grade">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">学习科目</span>
+            <span class="detail-value" id="student-detail-subjects">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">所在地区</span>
+            <span class="detail-value" id="student-detail-location">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">预算</span>
+            <span class="detail-value" id="student-detail-budget">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">偏好时间</span>
+            <span class="detail-value" id="student-detail-time">-</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="match-details">
+            <div style="font-weight:600;margin-bottom:8px">契合度明细</div>
+            <div id="student-match-details"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="hideModal('modal-student-detail')">关闭</button>
+          <button class="btn btn-primary" id="btn-student-detail-intent">我想接</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-trial-schedule">
+      <div class="modal">
+        <div class="modal-header">预约试听课</div>
+        <div class="modal-body">
+          <div id="trial-slots">
+            <div class="loading">加载中...</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="hideModal('modal-trial-schedule')">取消</button>
+          <button class="btn btn-primary" id="btn-confirm-trial">确认预约</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-add-slot">
+      <div class="modal">
+        <div class="modal-header">添加课时</div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">日期</label>
+            <input type="date" class="form-input" id="slot-date">
+          </div>
+          <div class="form-group">
+            <label class="form-label">开始时间</label>
+            <input type="time" class="form-input" id="slot-start">
+          </div>
+          <div class="form-group">
+            <label class="form-label">结束时间</label>
+            <input type="time" class="form-input" id="slot-end">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="hideModal('modal-add-slot')">取消</button>
+          <button class="btn btn-primary" onclick="addTimeSlot()">添加</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
